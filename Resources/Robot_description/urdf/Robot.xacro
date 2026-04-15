@@ -1,0 +1,84 @@
+<?xml version="1.0" ?>
+<robot name="Robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find Robot_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find Robot_description)/urdf/Robot.ros2control" />
+<xacro:include filename="$(find Robot_description)/urdf/Robot.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.0008153495925090309 1.7245435006067757e-17 0.03495819614295702" rpy="0 0 0"/>
+    <mass value="8.27991106794982"/>
+    <inertia ixx="0.01541" iyy="0.022173" izz="0.035244" ixy="0.0" iyz="0.0" ixz="8e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find Robot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find Robot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Left_Wheel_1">
+  <inertial>
+    <origin xyz="-7.336881286106931e-18 -0.010000367047189873 8.9102333004909e-08" rpy="0 0 0"/>
+    <mass value="0.07205293022889041"/>
+    <inertia ixx="2.5e-05" iyy="4.4e-05" izz="2.5e-05" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 0.078227 -0.034846" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find Robot_description)/meshes/Left_Wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 0.078227 -0.034846" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find Robot_description)/meshes/Left_Wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Right_Wheel_1">
+  <inertial>
+    <origin xyz="-7.336881286106931e-18 0.010000367047189873 8.9102333004909e-08" rpy="0 0 0"/>
+    <mass value="0.07205293022889041"/>
+    <inertia ixx="2.5e-05" iyy="4.4e-05" izz="2.5e-05" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.078227 -0.034846" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find Robot_description)/meshes/Right_Wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.078227 -0.034846" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find Robot_description)/meshes/Right_Wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 11" type="continuous">
+  <origin xyz="0.0 -0.078227 0.034846" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Left_Wheel_1"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+</joint>
+
+<joint name="Revolute 12" type="continuous">
+  <origin xyz="0.0 0.078227 0.034846" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Right_Wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+</robot>
